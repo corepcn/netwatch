@@ -28,7 +28,7 @@ ARP discovery only covers the directly connected broadcast domain. Some sleeping
    sudo -A python3 scripts/install.py
    ```
 
-The installer supports 64-bit Debian/Raspberry Pi OS, installs native packages, configures systemd services and timers, and provisions Prometheus and the Grafana dashboard. It adds Grafana's official signed apt repository. It does not change firewall rules.
+Re-run the installer after changing `.env`; it restarts Grafana to apply the updated settings. The installer supports 64-bit Debian/Raspberry Pi OS, installs native packages, configures systemd services and timers, and provisions Prometheus and the Grafana dashboard. It adds Grafana's official signed apt repository. It does not change firewall rules.
 
 ## Access Grafana
 
