@@ -1,6 +1,7 @@
 # CPCN Netwatch
 
 A native-service network monitor for 64-bit Raspberry Pi OS / Debian. It installs Prometheus, Grafana, the Prometheus node exporter, ARP host discovery, and a scheduled speed test without containers.
+This suite performs READ ONLY operations. It will not attempt to modify your network or PCs.
 
 ## What it monitors
 
