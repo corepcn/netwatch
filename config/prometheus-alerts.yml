@@ -1,0 +1,19 @@
+groups:
+  - name: cpcn-netwatch
+    rules:
+      - alert: InternetUnavailable
+        expr: network_internet_up == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Internet probes are failing
+          description: The monitor has not been able to reach any configured internet probe for two minutes.
+      - alert: NetworkMonitorUnavailable
+        expr: up{job="network-monitor"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Network monitor exporter is unavailable
+          description: Prometheus cannot scrape the network monitor exporter.

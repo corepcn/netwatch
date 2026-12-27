@@ -1,0 +1,18 @@
+[Unit]
+Description=Run a network speed test and update Prometheus textfile metrics
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=cpcn-netwatch
+Group=prometheus
+EnvironmentFile=/etc/cpcn-netwatch/monitor.env
+ExecStart=/usr/bin/python3 /opt/cpcn-netwatch/scripts/run_speedtest.py
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/prometheus/node-exporter
+PrivateTmp=true
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+TimeoutStartSec=4min

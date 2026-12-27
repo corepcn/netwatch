@@ -1,0 +1,11 @@
+[Unit]
+Description=Run network speed test every 30 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=30min
+Persistent=true
+Unit=cpcn-netwatch-speedtest.service
+
+[Install]
+WantedBy=timers.target
